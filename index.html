@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday, Soumya ♥</title>
+  <meta name="description" content="An interactive birthday celebration card." />
+  <meta name="theme-color" content="#f7e7dc" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+
+  <link href="./fonts.css" rel="stylesheet" />
+
+  <script src="./gsap.js"></script>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="./birthday.css" />
+</head>
+<body>
+  <main class="scene">
+
+    <canvas id="tree" class="tree" aria-label="A blossom tree grows and blooms into a heart made of petals" role="img"></canvas>
+
+    <section class="hero" id="hero" aria-label="Draw the bow to open your card">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__motes" id="motes" aria-hidden="true"></div>
+
+      <p class="hero__eyebrow" id="eyebrow">a little something, for Soumya</p>
+
+      <div class="targetWrap" aria-hidden="true">
+        <div class="target" id="target">
+          <span class="heart__glow" aria-hidden="true"></span>
+          <span class="target__heart" id="targetHeart">
+            <svg class="heart__svg" viewBox="0 0 100 92" aria-hidden="true">
+              <defs>
+                <radialGradient id="hg" cx="38%" cy="30%" r="80%">
+                  <stop offset="0%"  stop-color="#ffd9e4" />
+                  <stop offset="42%" stop-color="#ff6f97" />
+                  <stop offset="82%" stop-color="#d81e57" />
+                  <stop offset="100%" stop-color="#9d0f3e" />
+                </radialGradient>
+                <linearGradient id="hsheen" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%"  stop-color="rgba(255,255,255,.85)" />
+                  <stop offset="34%" stop-color="rgba(255,255,255,0)" />
+                </linearGradient>
+              </defs>
+              <path d="M50 86.5C26 68 10.5 53.6 10.5 34.6 10.5 20.4 21 11 33.2 11c8.6 0 14.2 4.7 16.8 11.4C52.6 15.7 58.2 11 66.8 11 79 11 89.5 20.4 89.5 34.6 89.5 53.6 74 68 50 86.5Z" fill="url(#hg)" />
+              <path d="M50 86.5C26 68 10.5 53.6 10.5 34.6 10.5 20.4 21 11 33.2 11c8.6 0 14.2 4.7 16.8 11.4C52.6 15.7 58.2 11 66.8 11 79 11 89.5 20.4 89.5 34.6 89.5 53.6 74 68 50 86.5Z" fill="url(#hsheen)" opacity=".7" />
+              <ellipse cx="34" cy="30" rx="8.5" ry="5.4" fill="#fff" opacity=".72" style="mix-blend-mode:screen" />
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="archery" id="archery" role="button" tabindex="0"
+           aria-label="Draw the bow and release to send the arrow to the heart">
+
+          <div class="aim" id="aim" aria-hidden="true"></div>
+
+          <svg class="bow" id="bow" viewBox="0 0 460 300" aria-hidden="true">
+            <defs>
+              <linearGradient id="limb" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0"   stop-color="#4a2a1a" />
+                <stop offset=".18" stop-color="#6b3f24" />
+                <stop offset=".5"  stop-color="#8a5127" />
+                <stop offset=".82" stop-color="#6b3f24" />
+                <stop offset="1"   stop-color="#4a2a1a" />
+              </linearGradient>
+              <linearGradient id="limbHi" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="rgba(255,214,160,.8)" />
+                <stop offset="1" stop-color="rgba(255,214,160,0)" />
+              </linearGradient>
+              <linearGradient id="grip" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#2a1a10" />
+                <stop offset=".5" stop-color="#5a3822" />
+                <stop offset="1" stop-color="#2a1a10" />
+              </linearGradient>
+            </defs>
+            <path class="bow__limb" d="M34 96 C 118 168, 168 240, 230 252 C 292 240, 342 168, 426 96"
+                  fill="none" stroke="url(#limb)" stroke-width="13" stroke-linecap="round" />
+            <path class="bow__limbHi" d="M34 96 C 118 168, 168 240, 230 252 C 292 240, 342 168, 426 96"
+                  fill="none" stroke="url(#limbHi)" stroke-width="3" stroke-linecap="round" opacity=".7" />
+            <path d="M34 96 C 22 82, 26 70, 40 66" fill="none" stroke="url(#limb)" stroke-width="8" stroke-linecap="round" />
+            <path d="M426 96 C 438 82, 434 70, 420 66" fill="none" stroke="url(#limb)" stroke-width="8" stroke-linecap="round" />
+            <rect x="216" y="206" width="28" height="70" rx="9" fill="url(#grip)" />
+            <path d="M219 220h22 M219 236h22 M219 252h22" stroke="rgba(0,0,0,.35)" stroke-width="2" />
+            <line class="bow__str" id="strL" x1="40" y1="70" x2="230" y2="96" stroke="#9a8068" stroke-width="2.2" stroke-linecap="round" />
+            <line class="bow__str" id="strR" x1="420" y1="70" x2="230" y2="96" stroke="#9a8068" stroke-width="2.2" stroke-linecap="round" />
+            <circle class="bow__serving" id="serving" cx="230" cy="96" r="4.5" fill="#6f5137" />
+          </svg>
+
+          <svg class="arrow" id="arrow" viewBox="0 0 64 220" aria-hidden="true">
+            <defs>
+              <linearGradient id="shaft" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#4a2c14" />
+                <stop offset=".5" stop-color="#8a5a2c" />
+                <stop offset="1" stop-color="#3e2410" />
+              </linearGradient>
+              <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffe38c" />
+                <stop offset=".45" stop-color="#f4a626" />
+                <stop offset="1" stop-color="#a85f0e" />
+              </linearGradient>
+              <linearGradient id="feath" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff7f9c" />
+                <stop offset=".5" stop-color="#e6396a" />
+                <stop offset="1" stop-color="#a8154a" />
+              </linearGradient>
+              <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff" />
+                <stop offset="1" stop-color="#ffe0c4" />
+              </linearGradient>
+            </defs>
+
+            <rect x="29.4" y="30" width="5.2" height="168" rx="2.6" fill="url(#shaft)" />
+
+            <g class="arrow__wings">
+              <path class="wingL" d="M31 30 C 10 16, 2 20, 4 34 C 12 30, 20 32, 31 40 Z" fill="url(#wing)" stroke="rgba(196,132,58,.72)" stroke-width="1.2"/>
+              <path class="wingR" d="M33 30 C 54 16, 62 20, 60 34 C 52 30, 44 32, 33 40 Z" fill="url(#wing)" stroke="rgba(196,132,58,.72)" stroke-width="1.2"/>
+            </g>
+
+            <path class="arrow__head" d="M32 12 C 30 7, 22 6.5, 21.5 13 C 21 18, 27 22, 32 27 C 37 22, 43 18, 42.5 13 C 42 6.5, 34 7, 32 12 Z" fill="url(#gold)" stroke="#a5701a" stroke-width=".8" />
+            <ellipse cx="27" cy="13" rx="2.6" ry="1.7" fill="#fff" opacity=".8" style="mix-blend-mode:screen" />
+
+            <g class="arrow__fletch">
+              <path d="M32 150 C 16 156, 10 178, 15 200 C 24 194, 30 184, 32 176 Z" fill="url(#feath)" />
+              <path d="M32 150 C 48 156, 54 178, 49 200 C 40 194, 34 184, 32 176 Z" fill="url(#feath)" opacity=".92" />
+              <path d="M28 160l4 3 M26 170l6 3 M25 180l7 3" stroke="rgba(130,12,48,.45)" stroke-width="1" />
+              <path d="M36 160l-4 3 M38 170l-6 3 M39 180l-7 3" stroke="rgba(130,12,48,.45)" stroke-width="1" />
+            </g>
+            <path d="M29 200 L32 205 L35 200" fill="none" stroke="#c9a25a" stroke-width="2" stroke-linecap="round"/>
+            <circle id="tip" cx="32" cy="9" r="0.6" fill="none" />
+          </svg>
+      </div>
+
+      <p class="hero__hint" id="hint">pull &amp; release</p>
+    </section>
+
+    <div class="flood" id="flood" aria-hidden="true"></div>
+
+    <div class="field" id="field" aria-hidden="true">
+      <div class="blob blob--1"></div>
+      <div class="blob blob--2"></div>
+      <div class="blob blob--3"></div>
+      <div class="fgrid" id="fgrid"></div>
+      <div class="fvignette"></div>
+
+      <div class="camera" id="camera">
+        <p class="kEyebrow" id="kEyebrow">make a wish&hellip;</p>
+        <h2 class="headline" id="headline">
+          <span class="hl__line"><span class="mask"><span class="hl__word" id="wLine1">Happy Birthday</span></span></span>
+          <span class="hl__line"><span class="mask"><span class="hl__word" id="wLine2">Soumya</span></span></span>
+        </h2>
+        <svg class="uline" id="uline" viewBox="0 0 300 26" fill="none" aria-hidden="true">
+          <path class="uline__path" d="M8 16C56 7 132 4 178 6c30 1 78 5 114 12-40 3-108 4-176 3"
+                stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <p class="kSub" id="kSub">to the sweetest soul in the world</p>
+      </div>
+
+      <div class="bar bar--top" id="barTop"></div>
+      <div class="bar bar--bot" id="barBot"></div>
+    </div>
+
+    <div class="bloom" id="bloom" aria-hidden="true"></div>
+
+    <div class="wish" id="wish" aria-hidden="true">
+      <p class="wish__eyebrow" id="wEyebrow">and&hellip; forever &amp; always</p>
+      <div class="wish__heroWrap"><h1 class="wish__hero" id="wHero">Happy Birthday</h1></div>
+      <span class="wish__rule" id="wRule"></span>
+      <p class="wish__sub" id="wSub">here&rsquo;s to us and a love that blooms</p>
+    </div>
+
+    <div class="actions">
+    <button class="replay" id="replay" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15">
+        <path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor" />
+      </svg>
+      Again
+    </button>
+
+    <button class="replay" id="openBook" hidden aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Open scrapbook <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="grade" aria-hidden="true">
+      <div class="grade__vignette"></div>
+      <div class="grade__grain"></div>
+    </div>
+  </main>
+
+  <p class="sr-only">Happy Birthday. Here&rsquo;s to a wonderful year ahead.</p>
+
+  <script src="./birthday.js" defer></script>
+<dialog id="album" class="clean" aria-label="Birthday scrapbook"><main>
+<div id="stage" role="button" tabindex="0" aria-label="Play or pause. Swipe up or down to browse the scrapbook.">
+<audio id="film" src="./album-song.mp3" preload="auto"></audio>
+<div id="paper">
+<img id="caption" src="./album-caption.png" alt="Pov: Make this for her birthday">
+<div id="window"><div id="stack">
+<svg class="sheet" role="img" aria-label="Happy Birthday, with lilies and a clipped photo strip" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="576" viewBox="0 0 720 576"><image href="./album-paper1.png" width="720" height="576"/><defs><linearGradient id="spine"><stop stop-color="#e9e6e0"/><stop offset=".45" stop-color="#d8d4cc"/><stop offset="1" stop-color="#cec8c0"/></linearGradient></defs>
+<path fill="url(#spine)" d="M357 116L464 116 441 252 357 252Z"/>
+<path stroke="#50443b" stroke-width="1.6" opacity=".78" fill="none" d="M366 144q17 5 28-6t-4 5q11 2 20-3t-2 3l36-4 M374 185q16-9 12-4t24-5q-16 14 9 4l17-1 M359 222q6 6 14-2c-9 13 39-22 21-4s23-9 14 1l24-3"/>
+<defs><clipPath id="repair1"><path d="M527 433 571 440 558 513 518 504Z"/></clipPath></defs><g clip-path="url(#repair1)"><image href="./album-paper1.png" width="720" height="576" x="-61" y="-11"/></g><defs><clipPath id="repair2"><path d="M571 436 622 449 609 518 556 512Z"/></clipPath></defs><g clip-path="url(#repair2)"><image href="./album-paper1.png" width="720" height="576" x="-1" y="88"/></g><defs><clipPath id="repair3"><path d="M607 445 651 455 636 525 595 518Z"/></clipPath></defs><g clip-path="url(#repair3)"><image href="./album-paper1.png" width="720" height="576" x="0" y="118"/></g><path fill="#e9e2d6" d="M560 434 574 436 560 515 516 508 522 477Z"/><defs><clipPath id="cut1"><path d="M163 304 373 263 397 402 209 442 208 426 196 408 198 397 183 380Z"/></clipPath></defs><g clip-path="url(#cut1)"><g transform="rotate(-11 279 350)"><image href="./album-portrait9.webp" x="133.74074074074073" y="246.94444444444446" width="265" height="358.24074074074076"/></g></g><defs><clipPath id="cut2"><path d="M485 51 624 72 600 210 464 188Z"/></clipPath></defs><g clip-path="url(#cut2)"><g transform="rotate(9 544 129)"><image href="./album-portrait1.webp" x="462.72222222222223" y="40.02222222222221" width="154" height="212.74814814814818"/></g></g><defs><clipPath id="cut3"><path d="M462 193 599 214 576 352 440 331Z"/></clipPath></defs><g clip-path="url(#cut3)"><g transform="rotate(9 520 270)"><image href="./album-portrait2.webp" x="444.7037037037037" y="195.4074074074074" width="152" height="207.73333333333335"/></g></g><defs><clipPath id="cut4"><path d="M439 336 576 357 552 493 416 472Z"/></clipPath></defs><g clip-path="url(#cut4)"><g transform="rotate(9 495 413)"><image href="./album-portrait7.webp" x="394.49074074074076" y="314.03703703703707" width="167" height="296.88888888888886"/></g></g></svg>
+<svg class="sheet" role="img" aria-label="Soumya’s portraits in an open scrapbook" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="576" viewBox="0 0 720 576"><image href="./album-paper2.png" width="720" height="576"/><path fill="#e8dfc9" d="M396 113H508V148L499 171H409L393 152Z"/>
+<path fill="none" stroke="#201615" stroke-width="6" stroke-dasharray="6 5" d="M409 148H499"/><path fill="#dfceb2" d="M579 246H681V307H579Z"/><path fill="#1c1410" d="M563 260 650 249 657 312 578 305Z"/><defs><clipPath id="cut5"><path d="M77 251 341 270 315 395 225 388 184 366 121 373 117 333 74 329Z"/></clipPath></defs><g clip-path="url(#cut5)"><g transform="rotate(6 211 332)"><image href="./album-portrait5.webp" x="52.35977337110481" y="193.30311614730877" width="320" height="442.8328611898017"/></g></g><defs><clipPath id="cut6"><path d="M22 231 20 201 28 165 47 143 51 114 46 81 55 59 336 58 347 98 362 145 368 222 353 282 333 303 282 288 285 319 54 321 44 278Z"/></clipPath></defs><path d="M22 231 20 201 28 165 47 143 51 114 46 81 55 59 336 58 347 98 362 145 368 222 353 282 333 303 282 288 285 319 54 321 44 278Z" fill="none" stroke="#f3e6ce" stroke-linejoin="round" stroke-width="7"/><g clip-path="url(#cut6)"><g transform="rotate(-1 191 189)"><image href="./album-portrait3.webp" x="-10.928819444444429" y="-98.36024305555554" width="389" height="691.5555555555555"/></g></g><defs><clipPath id="cut7"><path d="M0 498 26 479 41 456 65 445 109 421 124 391 149 379 182 370 225 378 263 398 303 405 336 399 363 417 373 449 371 574 0 574Z"/></clipPath></defs><path d="M0 498 26 479 41 456 65 445 109 421 124 391 149 379 182 370 225 378 263 398 303 405 336 399 363 417 373 449 371 574 0 574Z" fill="none" stroke="#f3e6ce" stroke-linejoin="round" stroke-width="8"/><g clip-path="url(#cut7)"><g transform="rotate(1 181 475)"><image href="./album-portrait7.webp" x="-63.19999999999999" y="209.01111111111112" width="444" height="789.3333333333333"/></g></g><defs><clipPath id="cut8"><path d="M410 146 501 146 502 266 407 276Z"/></clipPath></defs><g clip-path="url(#cut8)"><g transform="rotate(1 455 210)"><image href="./album-portrait5.webp" x="385.5949008498584" y="130.08498583569406" width="140" height="193.73937677053826"/></g></g><defs><clipPath id="cut9"><path d="M537 109 632 119 610 251 560 256 510 244Z"/></clipPath></defs><g clip-path="url(#cut9)"><g transform="rotate(10 576 181)"><image href="./album-portrait6.webp" x="483.9054054054054" y="116.23986486486487" width="145" height="145"/></g></g><defs><clipPath id="cut10"><path d="M378 286 640 261 656 427 417 453 402 435 392 430Z"/></clipPath></defs><g clip-path="url(#cut10)"><g transform="rotate(-5 513 357)"><image href="./album-portrait8.webp" x="349.61764705882354" y="106.58823529411762" width="297" height="662.5882352941177"/></g></g></svg>
+<svg class="sheet" role="img" aria-label="Happy birthday, Soumya! I don’t have much to say this time, so I’ll keep it simple. Enjoy your life, live it the way you want to, and always stay safe. I’ll save the rest for when we meet. I know I’ve been saying this for a long time, but I’ll come see you in January. That’s a promise." xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="576" viewBox="0 0 720 576"><image href="./album-paper3.png" width="720" height="576"/><defs><linearGradient id="newPaper" x2="1" y2=".1"><stop stop-color="#f4efe3"/><stop offset="1" stop-color="#ede8d9"/></linearGradient></defs>
+<path fill="url(#newPaper)" d="M85 94H472L470 116 482 120 471 167H359V149H301V124H85Z"/>
+<path d="M290 37H428V93H290Z" fill="#2b1712"/>
+<clipPath id="upperFabric"><path d="M288 0H427V93H288Z"/></clipPath><image href="./album-paper3.png" width="720" height="576" x="179" y="0" clip-path="url(#upperFabric)"/>
+<text x="101" y="119" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#476571" letter-spacing="1">THIS SPACE FOR WRITING MESSAGES.</text><path d="M370 145H465 M352 104V172" stroke="#98a5a1" stroke-width="1.6"/>
+<path d="M359 185H474L453 263H354V251L349 250V221H359Z M552 377H663V457H543Z" fill="url(#letterPaper)"/>
+<path stroke="#918e83" stroke-width="1.5" d="M371 219H462 M551 417H643"/>
+<defs><clipPath id="repair4"><path d="M469 176 496 182 470 270 445 264Z"/></clipPath></defs><g clip-path="url(#repair4)"><image href="./album-paper3.png" width="720" height="576" x="23" y="-86"/></g><defs><clipPath id="repair5"><path d="M557 370 585 376 562 461 533 456Z"/></clipPath></defs><g clip-path="url(#repair5)"><image href="./album-paper3.png" width="720" height="576" x="-22" y="85"/></g><defs><linearGradient id="letterPaper" x2=".85" y2="1"><stop stop-color="#f3eedf"/><stop offset=".6" stop-color="#f9f5e7"/><stop offset="1" stop-color="#efe9d9"/></linearGradient></defs>
+<path d="M75 136 H318 Q334 148 359 149 V203 H348 V230 H353 V292 H347 V376 H343 V405 H338 V435 H150 V416 L121 406 H78 V298 H76Z" fill="url(#letterPaper)"/>
+<g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" fill="#30201b">
+<text x="213" y="161" font-size="19" font-weight="bold" fill="#8f3224">Happy birthday, Soumya!</text>
+<text x="213" y="192" font-size="16.5">I don’t have much to say this</text>
+<text x="213" y="217" font-size="16.5">time, so I’ll keep it simple.</text>
+<text x="213" y="242" font-size="16.5">Enjoy your life, live it the way</text>
+<text x="213" y="267" font-size="16.5">you want to, and always stay safe.</text>
+<text x="213" y="302" font-size="16.5">I’ll save the rest for when we meet.</text>
+<text x="213" y="337" font-size="16.5">I know I’ve been saying this</text>
+<text x="213" y="362" font-size="16.5">for a long time, but I’ll come</text>
+<text x="213" y="387" font-size="16.5">see you in January.</text>
+<text x="243" y="425" font-size="19" font-weight="bold" fill="#8f3224">That’s a promise.</text></g><defs><clipPath id="cut11"><path d="M506 121 616 150 588 259 476 232Z"/></clipPath></defs><g clip-path="url(#cut11)"><g transform="rotate(14 548 190)"><image href="./album-portrait4.webp" x="492.315424610052" y="117.81629116117851" width="119" height="211.1889081455806"/></g></g><defs><clipPath id="cut12"><path d="M475 237 587 261 546 416 437 389Z"/></clipPath></defs><g clip-path="url(#cut12)"><g transform="rotate(14 513 326)"><image href="./album-portrait1.webp" x="427.0740740740741" y="230" width="160" height="221.03703703703704"/></g></g><defs><clipPath id="cut13"><path d="M437 393 545 420 507 574 397 545Z"/></clipPath></defs><g clip-path="url(#cut13)"><g transform="rotate(14 471 484)"><image href="./album-portrait2.webp" x="405.8611111111111" y="398.01666666666665" width="134" height="183.13333333333333"/></g></g></svg>
+<svg class="sheet" role="img" aria-label="Soumya’s portraits in lace frames." xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="576" viewBox="0 0 720 576"><image href="./album-paper4.png" width="720" height="576"/><path fill="#110a07" d="M404 103L425 55 532 41 598 35 601 139 575 140 591 189 564 222 Q551 217 534 222 L527 272 499 275 Q474 261 418 251L410 166 407 153 404 146Z"/>
+<g fill="#e3ccb0"><ellipse cx="448" cy="122" rx="10" ry="11"/><ellipse cx="514" cy="61" rx="10" ry="11"/><ellipse cx="541" cy="153" rx="10" ry="11"/><ellipse cx="473" cy="206" rx="10" ry="11"/></g>
+<path fill="#e9d9c0" d="M210 256L302 252 301 295 212 294Z"/>
+<path d="M208 291V284H298V295" stroke="#926344" stroke-width="9" fill="none"/>
+<path d="M214 267L299 262M215 274L299 269" stroke="#bda888" stroke-width="3" stroke-dasharray="2 3"/><defs><clipPath id="repair6"><path d="M55 388 134 373 141 423 62 443Z"/></clipPath></defs><g clip-path="url(#repair6)"><image href="./album-paper4.png" width="720" height="576" x="-2" y="-53"/></g><defs><clipPath id="repair7"><path d="M80 407 139 400 137 423 91 433Z"/></clipPath></defs><g clip-path="url(#repair7)"><image href="./album-paper4.png" width="720" height="576" x="-32" y="-57"/></g><path fill="#936543" d="M89 379 126 375 130 405 90 409Z"/><defs><clipPath id="cut14"><path d="M117 149 137 144 154 118 368 94 384 247 352 245 330 235 303 242 294 253 222 256 190 269 130 274Z"/></clipPath></defs><g clip-path="url(#cut14)"><g transform="rotate(-6 252 176)"><image href="./album-portrait9.webp" x="61.25" y="54.283333333333346" width="327" height="442.05555555555554"/></g></g><defs><clipPath id="cut15"><path d="M319 265 568 309 546 431 526 422 508 426 493 452 301 413 306 380 307 324Z"/></clipPath></defs><g clip-path="url(#cut15)"><g transform="rotate(-7 435 357)"><image href="./album-portrait7.webp" x="0.38333333333332575" y="64" width="586" height="1041.7777777777778"/></g></g><defs><clipPath id="cut16"><path d="M94 289 174 284 181 391 101 398Z"/></clipPath></defs><g clip-path="url(#cut16)"><g transform="rotate(-4 138 339)"><image href="./album-portrait3.webp" x="71.16579861111111" y="246.03125" width="119" height="211.55555555555554"/></g></g><defs><clipPath id="cut17"><path d="M212 290 293 293 291 398 211 396Z"/></clipPath></defs><g clip-path="url(#cut17)"><g transform="rotate(1 252 345)"><image href="./album-portrait5.webp" x="201.1444759206799" y="284.1756373937677" width="102" height="141.1529745042493"/></g></g></svg>
+<svg class="sheet" role="img" aria-label="Camera, portraits and a heart-shaped locket" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="576" viewBox="0 0 720 576"><image href="./album-paper5.png" width="720" height="576"/><defs><clipPath id="cut18"><path d="M416 96 631 131 596 278 566 270 550 256 431 243 427 213 412 190Z"/></clipPath></defs><path d="M416 96 631 131 596 278 566 270 550 256 431 243 427 213 412 190Z" fill="none" stroke="#f3e6ce" stroke-linejoin="round" stroke-width="4"/><g clip-path="url(#cut18)"><g transform="rotate(9 517 176)"><image href="./album-portrait8.webp" x="373.95751633986924" y="-41.808278867102416" width="259" height="577.8126361655774"/></g></g><defs><clipPath id="cut19"><path d="M290 421 324 386 345 368 Q357 356 371 381 Q388 398 370 466 Q314 459 290 421Z"/></clipPath></defs><g clip-path="url(#cut19)"><g transform="rotate(-16 347 414)"><image href="./album-portrait2.webp" x="301.5083333333333" y="363.8351851851852" width="103" height="140.76666666666665"/></g></g><defs><clipPath id="cut20"><path d="M401 371 Q405 337 447 359 Q477 333 494 358 Q509 401 447 446 Q397 406 401 371Z"/></clipPath></defs><g clip-path="url(#cut20)"><g transform="rotate(-2 448 388)"><image href="./album-portrait9.webp" x="378.26759259259256" y="338.8462962962963" width="127" height="171.6851851851852"/></g></g><defs><clipPath id="cut21"><path d="M0 314 29 291 65 240 109 218 159 196 214 216 263 223 302 244 326 276 339 329 321 387 290 420 243 443 199 461 159 464 120 476 74 473 0 510Z"/></clipPath></defs><path d="M0 314 29 291 65 240 109 218 159 196 214 216 263 223 302 244 326 276 339 329 321 387 290 420 243 443 199 461 159 464 120 476 74 473 0 510Z" fill="none" stroke="#f3e6ce" stroke-linejoin="round" stroke-width="9"/><g clip-path="url(#cut21)"><g transform="rotate(-9 150 349)"><image href="./album-portrait4.webp" x="-45.23570190641249" y="97.98266897746967" width="418" height="741.8232235701906"/></g></g></svg>
+</div></div></div></div>
+<nav aria-label="Scrapbook controls" id="controls">
+<button id="play"><svg viewBox="0 0 12 14"><path d="M1 1L11 7 1 13Z"/></svg><span>Play with sound</span></button>
+<div id="dots"></div><button id="mode">Portrait view</button>
+</nav></main>
+<button type="button" id="readNote" hidden>Read message</button>
+<dialog id="fullNote" aria-labelledby="noteTitle">
+<h2 id="noteTitle">Happy birthday, Soumya!</h2>
+<p>I don’t have much to say this time, so I’ll keep it simple. Enjoy your life, live it the way you want to, and always stay safe.</p><p>I’ll save the rest for when we meet.</p><p>I know I’ve been saying this for a long time, but I’ll come see you in January.</p><p>That’s a promise.</p>
+<form method="dialog"><button autofocus>Back to scrapbook</button></form>
+</dialog>
+<button id="backCard" type="button" aria-label="Back to birthday card">← Birthday card</button>
+</dialog>
+<script src="./album-path.js" defer></script>
+<script src="./album.js" defer></script>
+</body>
+</html>
